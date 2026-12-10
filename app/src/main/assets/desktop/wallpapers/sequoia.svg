@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fdf6ee"/>
+      <stop offset=".45" stop-color="#f7e9f0"/>
+      <stop offset="1" stop-color="#e6e4fb"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb36b"/>
+      <stop offset=".45" stop-color="#ff6f91"/>
+      <stop offset="1" stop-color="#b78bff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8be9ff"/>
+      <stop offset=".5" stop-color="#6f9dff"/>
+      <stop offset="1" stop-color="#b48bff"/>
+    </linearGradient>
+    <linearGradient id="peach" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd9a8"/>
+      <stop offset=".6" stop-color="#ff9e7a"/>
+      <stop offset="1" stop-color="#ff7fb2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".1" r=".8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".85">
+      <stop offset=".55" stop-color="#5b3a5e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5b3a5e" stop-opacity=".18"/>
+    </radialGradient>
+    <filter id="b70" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="b24" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g filter="url(#b70)" opacity=".8">
+    <path d="M-220 780 C 260 470 480 840 940 570 S 1460 220 1840 390" fill="none" stroke="url(#rose)" stroke-width="210" stroke-linecap="round"/>
+    <path d="M-180 380 C 320 170 520 620 1010 350 S 1520 150 1840 290" fill="none" stroke="url(#sky)" stroke-width="140" stroke-linecap="round" opacity=".85"/>
+    <path d="M-200 660 C 300 430 560 780 1030 540 S 1540 400 1840 560" fill="none" stroke="url(#peach)" stroke-width="110" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <g filter="url(#b24)" opacity=".6">
+    <path d="M-180 750 C 270 490 470 820 930 560 S 1450 240 1820 400" fill="none" stroke="#fffdf8" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-160 400 C 300 200 540 570 1010 330 S 1500 180 1820 260" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>

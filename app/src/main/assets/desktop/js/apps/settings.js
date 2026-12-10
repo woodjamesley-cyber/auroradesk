@@ -21,22 +21,20 @@
     { id: 'about', name: 'About', icon: 'info' }
   ];
 
-  var ACCENTS = ['#2F7BFF', '#34C759', '#FF9F0A', '#FF453A', '#BF5AF2', '#FF2D55', '#5AC8FA', '#8E8E93'];
+  var ACCENTS = ['#0A84FF', '#34C759', '#FF9F0A', '#FF453A', '#BF5AF2', '#FF2D55', '#5AC8FA', '#8E8E93'];
 
   function buildInfo(win) {
     var body = win.body;
     body.innerHTML = '';
     var wrap = h('div', 'app');
-    var head = h('div', 'app-toolbar');
-    head.innerHTML = '<div class="app-toolbar-title" style="font-size:14px">System Settings</div><div class="spacer"></div>';
-    var searchWrap = h('div', 'au-search');
+    var searchWrap = h('div', 'au-search tb-search');
     searchWrap.innerHTML = A.icons.get('search');
     var search = h('input', 'au-input');
     search.placeholder = 'Search settings';
     search.setAttribute('aria-label', 'Search settings');
     searchWrap.appendChild(search);
-    head.appendChild(searchWrap);
-    wrap.appendChild(head);
+    var titleExtra = win.el.querySelector('.titlebar .tb-extra');
+    if (titleExtra) titleExtra.appendChild(searchWrap);
     var main = h('div', 'app-main');
     var side = h('div', 'app-sidebar');
     var content = h('div', 'app-scroll');
@@ -187,7 +185,7 @@
         var b = h('button', 'au-btn', 'Reset appearance');
         b.style.margin = '12px 16px';
         b.onclick = function () {
-          A.saveSettings({ appearance: 'auto', accent: '#2F7BFF', ui: { textScale: 1, reduceMotion: false, highContrast: false } });
+          A.saveSettings({ appearance: 'auto', accent: '#0A84FF', ui: { textScale: 1, reduceMotion: false, highContrast: false } });
           A.toast('Appearance reset.');
           show('appearance');
         };
@@ -372,7 +370,7 @@
       if (pane === 'dock') {
         content.appendChild(section('Dock'));
         content.appendChild(group([
-          setting('Icon size', 'Changes the Dock on every screen.', slider(40, 72, 2, s.dock.size || 52, function (v) {
+          setting('Icon size', 'Changes the Dock on every screen.', slider(40, 72, 2, s.dock.size || 56, function (v) {
             A.saveSettings({ dock: { size: v } }, true);
             document.documentElement.style.setProperty('--dock-icon', v + 'px');
           }, function (v) { return v + ' px'; })),

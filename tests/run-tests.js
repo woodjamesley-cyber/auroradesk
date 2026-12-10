@@ -108,7 +108,7 @@ test('cannot delete home', () => assert.throws(() => A.fs.rm('/Users/aurora', tr
 console.log('\nShell helpers and icons');
 test('format bytes', () => eq(A.util.bytes(2048), '2.0 KB'));
 test('date key padding', () => eq(A.util.dateKey(new Date(2026, 0, 5)), '2026-01-05'));
-test('default settings include a wallpaper', () => eq(A.DEFAULT_SETTINGS.wallpaper.id, 'aurora'));
+test('default settings include a wallpaper', () => eq(A.DEFAULT_SETTINGS.wallpaper.id, 'sonoma'));
 test('all app icons render SVG', () => {
   ['finder', 'safari', 'notes', 'calendar', 'photos', 'music', 'terminal', 'calculator', 'clock', 'appstore', 'settings'].forEach((id) => {
     const svg = A.icons.get(id);

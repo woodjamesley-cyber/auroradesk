@@ -231,7 +231,7 @@
     }
     windows = windows.filter(function (w) { return w !== win; });
     if (A.wm.activeId === win.id) {
-      var next = windows.filter(function (w) { return w.state !== 'min' && w.space === A.wm.currentSpace; }).slice(-1)[0];
+      var next = windows.filter(function (w) { return w.state !== 'min' && w.space === A.wm.spaceId(); }).slice(-1)[0];
       A.wm.activeId = next ? next.id : null;
       if (next) {
         next.el && next.el.classList.remove('inactive');
@@ -246,7 +246,7 @@
 
   function beginDrag(e, win) {
     if (e.button !== undefined && e.button !== 0) return;
-    if (e.target.closest('.tl')) return;
+    if (e.target.closest('.tl, input, textarea, select, .au-search')) return;
     focusWindow(win);
     if (win.state === 'max') {
       var area = workArea();
@@ -363,7 +363,7 @@
       id: id, appId: def.id, title: def.name,
       x: rect.x, y: rect.y, w: rect.w, h: rect.h,
       state: size.max ? 'max' : 'normal',
-      space: A.wm.currentSpace, z: zTop,
+      space: A.wm.spaceId(), z: zTop,
       opts: opts || {}, el: el,
       body: el.querySelector('.win-body'),
       def: def
@@ -433,6 +433,15 @@
     currentSpace: 0,
     activeId: null,
 
+    spaceId: function () {
+      var sp = wm.spaces[wm.currentSpace] || wm.spaces[0];
+      return sp ? sp.id : 'space-1';
+    },
+    spaceIndex: function (id) {
+      for (var i = 0; i < wm.spaces.length; i++) if (wm.spaces[i].id === id) return i;
+      return -1;
+    },
+
     workArea: workArea,
 
     active: function () {
@@ -452,7 +461,8 @@
       if (def.single) {
         var existing = windows.filter(function (w) { return w.appId === appId; })[0];
         if (existing) {
-          if (existing.space !== wm.currentSpace) wm.switchSpace(existing.space);
+          var existingSpace = wm.spaceIndex(existing.space);
+          if (existingSpace !== -1 && existingSpace !== wm.currentSpace) wm.switchSpace(existingSpace);
           if (existing.state === 'min') restore(existing); else focusWindow(existing);
           return existing;
         }
@@ -476,7 +486,8 @@
     focus: function (id) {
       var win = windows.filter(function (w) { return w.id === id; })[0];
       if (!win) return;
-      if (win.space !== wm.currentSpace) wm.switchSpace(win.space);
+      var winSpace = wm.spaceIndex(win.space);
+      if (winSpace !== -1 && winSpace !== wm.currentSpace) wm.switchSpace(winSpace);
       if (win.state === 'min') restore(win); else focusWindow(win);
     },
     minimize: function (id) { minimize(windows.filter(function (w) { return w.id === id; })[0]); },
@@ -515,13 +526,13 @@
       return Object.keys(set);
     },
     cycle: function () {
-      var list = windows.filter(function (w) { return w.space === wm.currentSpace && w.state !== 'min'; });
+      var list = windows.filter(function (w) { return w.space === wm.spaceId() && w.state !== 'min'; });
       if (!list.length) return;
       var idx = list.findIndex(function (w) { return w.id === wm.activeId; });
       focusWindow(list[(idx + 1) % list.length]);
     },
     showDesktop: function () {
-      windows.filter(function (w) { return w.space === wm.currentSpace; }).forEach(minimize);
+      windows.filter(function (w) { return w.space === wm.spaceId(); }).forEach(minimize);
       A.bus.emit('desktop-shown');
     },
     restoreAll: function () { windows.forEach(function (w) { if (w.state === 'min') restore(w); }); },
@@ -549,7 +560,8 @@
       return true;
     },
     switchSpace: function (index) {
-      if (index < 0 || index >= wm.spaces.length) return;
+      index = Number(index);
+      if (!isFinite(index) || index < 0 || index >= wm.spaces.length) return;
       wm.currentSpace = index;
       windows.forEach(function (w) {
         if (!w.el) return;
@@ -619,7 +631,7 @@
           { header: 'Move Window To' }
         ].concat(spaceItems).concat([
           { sep: true },
-          { label: 'Bring All to Front', action: function () { windows.forEach(function (w) { if (w.space === wm.currentSpace && w.state === 'min') restore(w); else if (w.space === wm.currentSpace) focusWindow(w); }); } }
+          { label: 'Bring All to Front', action: function () { windows.forEach(function (w) { if (w.space === wm.spaceId() && w.state === 'min') restore(w); else if (w.space === wm.spaceId()) focusWindow(w); }); } }
         ]),
         Help: [
           { label: 'Keyboard Shortcuts', action: function () { A.shell.showShortcuts(); } },

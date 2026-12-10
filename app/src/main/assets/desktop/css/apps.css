@@ -2,8 +2,8 @@
 .app { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--content-bg); color: var(--text); }
 .app.fill { flex: 1; }
 .app-toolbar {
-  display: flex; align-items: center; gap: 8px; padding: 8px 12px; flex: 0 0 auto;
-  background: var(--win-head); border-bottom: 1px solid var(--line); min-height: 44px; flex-wrap: nowrap;
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px; flex: 0 0 auto;
+  background: var(--win-head); border-bottom: 0.5px solid var(--line); min-height: 40px; flex-wrap: nowrap;
 }
 .app-toolbar .spacer { flex: 1 1 auto; }
 .app-toolbar-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -121,7 +121,7 @@
 
 @media (max-width: 760px) {
   .app-sidebar { width: 152px; flex-basis: 152px; }
-  .app-toolbar { padding: 7px 9px; min-height: 42px; }
+  .app-toolbar { padding: 6px 9px; min-height: 40px; }
   .au-btn { min-height: 32px; }
   .au-iconbtn { width: 34px; height: 34px; flex-basis: 34px; }
   .app-toolbar .hide-sm { display: none !important; }

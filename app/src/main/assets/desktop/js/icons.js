@@ -22,18 +22,19 @@
     '<defs><linearGradient id="gSaf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fd2ff"/><stop offset="1" stop-color="#1b6cf0"/></linearGradient></defs>' +
     tile('url(#gSaf)', '<circle cx="32" cy="32" r="21" fill="#f7fbff"/>' +
       '<circle cx="32" cy="32" r="21" fill="none" stroke="#cfe3f7" stroke-width="1.4"/>' +
+      '<g stroke="#a8bdd6" stroke-width="1.3" stroke-linecap="round">' +
+        '<path d="M32 12.5v3.2M32 48.3v3.2M12.5 32h3.2M48.3 32h3.2M18.2 18.2l2.3 2.3M43.5 43.5l2.3 2.3M45.8 18.2l-2.3 2.3M20.5 43.5l-2.3 2.3"/>' +
+      '</g>' +
       '<path d="M42 22 27.5 27.5 22 42l14.5-5.5z" fill="#ff4d4d"/>' +
       '<path d="M36.5 36.5 42 22l-5.5 14.5z" fill="#fff" opacity=".85"/>' +
       '<circle cx="32" cy="32" r="1.8" fill="#1b6cf0"/>')
   );
 
   defs.notes = svg(
-    tile('#ffffff', '<path d="M3 17h58V17c0 0 0 0 0 0h0z" fill="#ffd343"/>' +
-      '<path d="M3 17h58v0H3z" fill="#ffd343"/><path d="M3 17h58v0h0z" fill="none"/>' +
-      '<rect x="3" y="3" width="58" height="14" rx="14" fill="#ffd343"/><rect x="3" y="10" width="58" height="8" fill="#ffd343"/>' +
-      '<path d="M3 17h58v0H3z" fill="none"/>' +
-      '<path d="M14 28h30M14 36h36M14 44h24" stroke="#cdd2da" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(0,0,0,.06)"/>')
+    tile('#ffffff', '<path d="M3 17a14 14 0 0 1 14-14h30a14 14 0 0 1 14 14z" fill="#ffd23f"/>' +
+      '<rect x="3" y="14" width="58" height="4" fill="#ffd23f"/>' +
+      '<g stroke="#d2d6dd" stroke-width="2.4" stroke-linecap="round"><path d="M14 27h36M14 35h36M14 43h27"/></g>' +
+      '<rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(0,0,0,.07)"/>')
   );
 
   defs.calendar = svg(
@@ -84,16 +85,23 @@
 
   defs.appstore = svg(
     '<defs><linearGradient id="gStore" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2fb5ff"/><stop offset="1" stop-color="#0b6ff0"/></linearGradient></defs>' +
-    tile('url(#gStore)', '<path d="M18 26h28l-2.6 23a4 4 0 0 1-4 3.5H24.6a4 4 0 0 1-4-3.5z" fill="#fff"/>' +
-      '<path d="M25 26v-3a7 7 0 0 1 14 0v3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      '<path d="M27 36h10M32 31v10" stroke="#0b6ff0" stroke-width="3" stroke-linecap="round"/>')
+    tile('url(#gStore)', '<g stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none">' +
+      '<path d="M32 15 46.5 46"/><path d="M32 15 17.5 46"/><path d="M22.5 36.5h19"/></g>')
   );
 
-  defs.settings = svg(
-    '<defs><linearGradient id="gSet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#98a2b3"/><stop offset="1" stop-color="#5b6474"/></linearGradient></defs>' +
-    tile('url(#gSet)', '<g fill="none" stroke="#fff" stroke-width="4"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="17" stroke-dasharray="5 4"/></g>' +
-      '<g fill="#fff"><circle cx="32" cy="32" r="3.4"/></g>')
-  );
+  defs.settings = (function () {
+    var teeth = '';
+    for (var i = 0; i < 8; i++) {
+      teeth += '<rect x="28.6" y="7.5" width="6.8" height="11" rx="2.2" fill="#fff" transform="rotate(' + (i * 45) + ' 32 32)"/>';
+    }
+    return svg(
+      '<defs><linearGradient id="gSet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a3a3a9"/><stop offset="1" stop-color="#5c5c63"/></linearGradient></defs>' +
+      tile('url(#gSet)', teeth +
+        '<circle cx="32" cy="32" r="13.6" fill="url(#gSet)"/>' +
+        '<circle cx="32" cy="32" r="13.6" fill="none" stroke="#fff" stroke-width="5.6"/>' +
+        '<circle cx="32" cy="32" r="4.6" fill="none" stroke="#fff" stroke-width="3.2"/>')
+    );
+  })();
 
   defs.folder = svg(
     '<defs><linearGradient id="gFold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7cc4ff"/><stop offset="1" stop-color="#2f86f6"/></linearGradient></defs>' +
@@ -123,6 +131,10 @@
     '<path d="M39 6v13h13" fill="#e6ecf5" stroke="#c9d1dc" stroke-width="1.4"/>' +
     '<g stroke="#7a869a" stroke-width="2.2" stroke-linecap="round"><path d="M22 29h20M22 37h22M22 45h15"/></g>'
   );
+
+  defs.aurora = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<path d="M12 3.2 20 20.4M12 3.2 4 20.4M7.7 14.4h8.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>';
 
   // Small system glyphs. 24x24, currentColor.
   function glyph(path, opts) {

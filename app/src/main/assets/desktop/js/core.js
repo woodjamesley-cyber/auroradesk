@@ -206,9 +206,9 @@
   A.DEFAULT_SETTINGS = {
     version: 1,
     appearance: 'auto',
-    accent: '#2F7BFF',
-    wallpaper: { kind: 'preset', id: 'aurora', fit: 'cover', dim: 0.05, data: null },
-    dock: { size: 52, magnify: true, autohide: false, hidden: [] },
+    accent: '#0A84FF',
+    wallpaper: { kind: 'preset', id: 'sonoma', fit: 'cover', dim: 0.05, data: null },
+    dock: { size: 56, magnify: true, autohide: false, hidden: [] },
     desktop: { showIcons: true, sort: 'name', iconSize: 46 },
     ui: { reduceMotion: false, textScale: 1, highContrast: false, phoneFullscreen: true },
     sound: { volume: 60, alerts: true },
@@ -237,6 +237,14 @@
   })();
 
   A.WALLPAPERS = [
+    {
+      id: 'sonoma', name: 'Sonoma', dark: true,
+      css: 'url("wallpapers/sonoma.svg")'
+    },
+    {
+      id: 'sequoia', name: 'Sequoia', dark: false,
+      css: 'url("wallpapers/sequoia.svg")'
+    },
     {
       id: 'aurora', name: 'Aurora', dark: true,
       css: 'radial-gradient(90% 80% at 18% 8%, #1d4fa8 0%, rgba(29,79,168,0) 58%), radial-gradient(80% 75% at 82% 18%, #7a3fd0 0%, rgba(122,63,208,0) 62%), radial-gradient(120% 100% at 55% 105%, #0a2340 0%, #071426 58%, #050a14 100%), linear-gradient(135deg, #0a1430 0%, #123a6b 48%, #0a1e3a 100%)'
@@ -353,7 +361,7 @@
     document.documentElement.style.setProperty('--accent', s.accent);
     document.documentElement.style.setProperty('--accent-soft', A.hexA(s.accent, 0.22));
     document.documentElement.style.setProperty('--text-scale', s.ui.textScale);
-    document.documentElement.style.setProperty('--dock-icon', (s.dock.size || 52) + 'px');
+    document.documentElement.style.setProperty('--dock-icon', (s.dock.size || 56) + 'px');
     A.wallpapers.apply();
     if (A.native && A.native.available) {
       A.native.call('setTheme', A.theme);

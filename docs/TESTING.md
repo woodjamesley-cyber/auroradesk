@@ -15,7 +15,19 @@ This file separates what was tested automatically, what was checked by hand in a
 
 ## Manual browser checks
 
-These checks ran in a Chromium browser against the same desktop assets that are inside the APK.
+These checks ran in a Chromium browser against the same desktop assets that are inside the APK. The 1.0.1 pass added the macOS-style visual refresh, real Dock magnification and a Spaces fix.
+
+### 1.0.1 re-check
+
+- Dock magnification: a real mouse moved across the Dock. The icon under the pointer grew from 56 px to 90 px, its neighbours grew less, the app name label appeared above the Dock, and the label was not clipped.
+- Dock fit: all 13 icons and 3 separators fit on a 1280 px wide screen. On narrow screens the Dock scrolls horizontally and keeps its magnification room.
+- Spaces: a new window stores its desktop id. Moving it to Desktop 2 hides it on Desktop 1. Opening the same single-window app from Desktop 1 switches back to Desktop 2 and shows the window. This used to throw an error.
+- Window chrome: a window title bar click on the Settings search field focuses the field and does not drag the window.
+- Settings search: typing `wall` switched the pane to Wallpaper.
+- Appearance: light and dark modes, the light menu bar over a dark wallpaper, and translucent Dock were checked in screenshots.
+- New wallpapers: the Sonoma JPEG and Sequoia SVG render in the Wallpaper pane and on the desktop.
+
+### Earlier manual checks
 
 - Desktop boots, wallpaper and Dock appear, menu bar clock updates.
 - Dock launches Notes, Terminal, Calculator, Settings, Calendar, Clock and App Store.

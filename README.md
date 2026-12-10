@@ -2,27 +2,28 @@
 
 A macOS-inspired desktop environment that runs as a real Android application. AuroraDesk is an original project: it is **not** macOS, it does not include Apple code or artwork, and it is not affiliated with Apple.
 
-The desktop is a local web application inside a hardened Android WebView. Finder, Safari, Photos and Music are native Kotlin screens that use Android APIs directly. The result is one installable APK of about 2.3 MB.
+The desktop is a local web application inside a hardened Android WebView. Finder, Safari, Photos and Music are native Kotlin screens that use Android APIs directly. The result is one installable APK of about 2.4 MB.
 
 - **Package:** `com.auroradesk.desktop`
-- **Version:** 1.0.0 (versionCode 1)
+- **Version:** 1.0.1 (versionCode 2)
 - **Minimum Android:** 10 (API 29)
 - **Target Android:** 14 (API 34)
 
 ## Download and install
 
-1. Download `AuroraDesk-1.0.0-release.apk` from the [Releases](../../releases) page.
+1. Download `AuroraDesk-1.0.1-release-signed.apk` from the [Releases](../../releases) page.
 2. Android asks you to allow installs from this source. Open **Settings → Apps → Special access → Install unknown apps** and allow your browser or file manager.
 3. Open the APK and tap **Install**.
 4. Start **AuroraDesk** and wait for the desktop.
 
-The debug build (`AuroraDesk-1.0.0-debug.apk`) installs beside the release build with the package name `com.auroradesk.desktop.debug`.
+The debug build (`AuroraDesk-1.0.1-debug.apk`) installs beside the release build with the package name `com.auroradesk.desktop.debug`.
 
 ## What works
 
 ### Desktop
 
 - Desktop with wallpaper, movable and resizable windows, focus and layering, and a Dock with running indicators.
+- Dock magnification: icons grow under the mouse pointer and push their neighbours aside. On a touch screen, drag a finger across the Dock. The setting can be turned off in Settings › Dock & Desktop.
 - Real red, yellow and green window buttons: close, minimize, zoom. Double-click a title bar to zoom. Drag any edge or corner to resize.
 - Menu bar with a system menu, app menus, Spotlight, Wi-Fi status, battery, Clock menu, Notification Center and Control Center.
 - Mission Control with live window previews, per-window close buttons and desktop management.
@@ -31,7 +32,7 @@ The debug build (`AuroraDesk-1.0.0-debug.apk`) installs beside the release build
 - Notification banners, a persistent Notification Center, unread badge, Do Not Disturb and per-app switches.
 - Control Center with real window brightness, real media volume (Android), appearance switching, Do Not Disturb, Wi-Fi and Bluetooth status with a link to the Android panel.
 - Light, dark and automatic appearance, eight accent colours, text scaling, higher contrast and reduced motion.
-- Eight built-in wallpapers, your own picture from the device, and fill, fit, stretch, centre and tile modes.
+- Ten built-in wallpapers (two new flowing-ribbon designs), your own picture from the device, and fill, fit, stretch, centre and tile modes.
 - Desktop icons for the sandbox home folder, with real create, rename, duplicate, trash and preview actions.
 - Touch and mouse: drag with a finger or pointer, long-press for context menus, right-click with a mouse.
 
@@ -159,4 +160,6 @@ These are platform limits or deliberate choices. AuroraDesk does not pretend the
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Proprietary. Copyright © 2026 AuroraDesk. All rights reserved. See [LICENSE](LICENSE).
+
+AuroraDesk is an original project. It is not macOS, not an Apple product, and is not affiliated with Apple.

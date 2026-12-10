@@ -206,7 +206,7 @@
     left.innerHTML = '';
     var logo = A.util.el('button', 'mb-item mb-icon');
     logo.setAttribute('aria-label', 'Aurora menu');
-    logo.innerHTML = '<span class="mb-logo"></span>';
+    logo.innerHTML = '<span class="mb-logo">' + A.icons.get('aurora') + '</span>';
     logo.addEventListener('click', function (e) {
       e.stopPropagation();
       toggleMenu(logo, systemMenuItems());
@@ -244,12 +244,15 @@
     });
 
     right.innerHTML = '';
-    var search = A.util.el('button', 'mb-item mb-icon');
-    search.setAttribute('aria-label', 'Search');
-    search.innerHTML = A.icons.get('search');
-    search.title = 'Spotlight (Alt+Space)';
-    search.addEventListener('click', function (e) { e.stopPropagation(); openSpotlight(''); });
-    right.appendChild(search);
+    var info = nativeInfo();
+
+    var batteryWrap = A.util.el('button', 'mb-item mb-hide-xs');
+    batteryWrap.title = 'Battery';
+    var pct = info.battery;
+    batteryWrap.innerHTML = (pct === null || pct === undefined ? '' : '<span class="small" style="font-variant-numeric:tabular-nums">' + pct + '%</span>') +
+      '<span class="mb-battery' + (pct !== null && pct <= 20 ? ' low' : '') + (info.charging ? ' charging' : '') + '"><span style="width:' + (pct === null ? 70 : Math.max(6, pct)) + '%"></span></span>';
+    batteryWrap.addEventListener('click', function (e) { e.stopPropagation(); showBattery(); });
+    right.appendChild(batteryWrap);
 
     var wifi = A.util.el('button', 'mb-item mb-icon');
     wifi.setAttribute('aria-label', 'Wi-Fi status');
@@ -265,14 +268,12 @@
     cc.addEventListener('click', function (e) { e.stopPropagation(); toggleControlCenter(); });
     right.appendChild(cc);
 
-    var batteryWrap = A.util.el('button', 'mb-item mb-hide-xs');
-    batteryWrap.title = 'Battery';
-    var info = nativeInfo();
-    var pct = info.battery;
-    batteryWrap.innerHTML = (pct === null || pct === undefined ? '' : '<span class="small" style="font-variant-numeric:tabular-nums">' + pct + '%</span>') +
-      '<span class="mb-battery' + (pct !== null && pct <= 20 ? ' low' : '') + (info.charging ? ' charging' : '') + '"><span style="width:' + (pct === null ? 70 : Math.max(6, pct)) + '%"></span></span>';
-    batteryWrap.addEventListener('click', function (e) { e.stopPropagation(); showBattery(); });
-    right.appendChild(batteryWrap);
+    var search = A.util.el('button', 'mb-item mb-icon');
+    search.setAttribute('aria-label', 'Search');
+    search.innerHTML = A.icons.get('search');
+    search.title = 'Spotlight (Alt+Space)';
+    search.addEventListener('click', function (e) { e.stopPropagation(); openSpotlight(''); });
+    right.appendChild(search);
 
     var clock = A.util.el('button', 'mb-item mb-clock');
     clock.id = 'menubar-clock';
@@ -311,7 +312,7 @@
   function systemMenuItems() {
     var info = nativeInfo();
     return [
-      { header: 'AuroraDesk 1.0' },
+      { header: 'AuroraDesk 1.0.1' },
       { label: 'About This Device', action: showAbout },
       { label: 'System Settings…', action: function () { openSettings('appearance'); } },
       { sep: true },
@@ -390,7 +391,8 @@
     var el = $('menubar-clock');
     if (!el) return;
     var now = new Date();
-    el.textContent = A.fmt.dateShort(now) + '  ' + A.fmt.time(now, A.settings.clock.seconds);
+    var day = now.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    el.textContent = day + '  ' + A.fmt.time(now, A.settings.clock.seconds);
     var lockTime = $('lock-time');
     if (lockTime && ui.locked) lockTime.textContent = A.fmt.time(now, false);
   }
@@ -398,11 +400,12 @@
   function showAbout() {
     var info = nativeInfo();
     A.dialog.alert(
-      'AuroraDesk 1.0',
+      'AuroraDesk 1.0.1',
       'A macOS-inspired desktop environment built as a real Android application. It is not macOS and it is not made by Apple.\n\n' +
       'Device: ' + (info.device || 'unknown') + '\nAndroid: ' + (info.android || '—') + ' (SDK ' + (info.sdk || '—') + ')\n' +
       'Screen: ' + info.screenW + ' × ' + info.screenH + '\nEngine: Android WebView\nVersion: ' + info.version + ' (build ' + info.build + ')' +
-      (info.native ? '' : '\n\nYou are using the browser preview. Native Android features need the APK.')
+      (info.native ? '' : '\n\nYou are using the browser preview. Native Android features need the APK.') +
+      '\n\n© 2026 AuroraDesk. All rights reserved.'
     );
   }
 
@@ -484,12 +487,18 @@
       btn.innerHTML = appIcon(id) + '<span class="dock-label">' + A.util.esc(app.name) + '</span>';
       var running = A.wm.isRunning(id) || ui.nativeRunning === id;
       if (running) btn.classList.add('running');
-      btn.addEventListener('click', function () { launchApp(id); });
+      btn.addEventListener('click', function () {
+        if (Date.now() < dockGesture.suppressClickUntil) return;
+        launchApp(id);
+      });
       attachLongPress(btn, function (e) { dockMenu(e, id, btn); });
       btn.addEventListener('contextmenu', function (e) { e.preventDefault(); dockMenu(e, id, btn); });
       dock.appendChild(btn);
     });
     $('dock-wrap').classList.toggle('autohide', !!A.settings.dock.autohide);
+    fitDock();
+    resetMagnify();
+    setupDockMagnify();
   }
 
   function dockMenu(e, id, btn) {
@@ -553,26 +562,102 @@
   A.bus.on('windows-changed', function () { refreshRunning(); });
   A.bus.on('window-closed', function () { refreshRunning(); });
 
-  /* Dock magnification for mouse pointers */
-  (function dockMagnify() {
+  /* Dock size, fit and magnification.
+     Icons grow with the pointer (mouse) or a finger drag (touch). The bar
+     keeps its height and the icons lift above it, like the macOS Dock. */
+  var dockGesture = { dragging: false, startX: 0, moved: false, suppressClickUntil: 0 };
+
+  function dockPrefSize() {
+    var s = (A.settings && A.settings.dock && A.settings.dock.size) || 56;
+    return Math.max(32, Math.min(72, s));
+  }
+
+  function dockBaseSize() {
+    var dock = $('dock');
+    var pref = dockPrefSize();
+    if (!dock) return pref;
+    var count = dock.querySelectorAll('.dock-item').length;
+    var seps = dock.querySelectorAll('.dock-sep').length;
+    if (!count) return pref;
+    var vw = window.innerWidth;
+    if (vw < 700) return Math.min(pref, vw < 420 ? 40 : 44);
+    var gap = parseFloat(getComputedStyle(dock).gap) || 7;
+    var room = vw - 24 - 16 - (seps * 3) - ((count + seps - 1) * gap);
+    return Math.max(30, Math.min(pref, Math.floor(room / count)));
+  }
+
+  function fitDock() {
+    document.documentElement.style.setProperty('--dock-icon', dockBaseSize() + 'px');
+  }
+
+  function resetMagnify() {
     var dock = $('dock');
     if (!dock) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    dock.addEventListener('mousemove', function (e) {
-      if (!A.settings.dock.magnify) return;
-      var items = Array.prototype.slice.call(dock.querySelectorAll('.dock-item'));
-      items.forEach(function (item) {
-        var r = item.getBoundingClientRect();
-        var center = r.left + r.width / 2;
-        var dist = Math.abs(e.clientX - center);
-        var scale = 1 + 0.32 * Math.exp(-Math.pow(dist / 78, 2));
-        item.style.transform = 'translateY(' + (-7 * (scale - 1) / 0.32).toFixed(2) + 'px) scale(' + scale.toFixed(3) + ')';
+    dock.querySelectorAll('.dock-item').forEach(function (item) {
+      item.style.width = '';
+      item.style.height = '';
+      item.style.transform = '';
+      item.style.zIndex = '';
+      item.classList.remove('magnifying');
+    });
+  }
+
+  function magnifyAt(clientX) {
+    var dock = $('dock');
+    if (!dock) return;
+    if (!A.settings.dock.magnify) { resetMagnify(); return; }
+    var cssSize = parseFloat(getComputedStyle(dock).getPropertyValue('--dock-icon'));
+    var base = cssSize > 0 ? cssSize : dockBaseSize();
+    var items = Array.prototype.slice.call(dock.querySelectorAll('.dock-item'));
+    items.forEach(function (item) {
+      var r = item.getBoundingClientRect();
+      var center = r.left + r.width / 2;
+      var dist = Math.abs(clientX - center);
+      var scale = 1 + 0.6 * Math.exp(-Math.pow(dist / 74, 2));
+      if (scale < 1.02) {
+        item.style.width = '';
+        item.style.height = '';
+        item.style.transform = '';
+        item.style.zIndex = '';
+        item.classList.remove('magnifying');
+        return;
+      }
+      item.style.width = (base * scale).toFixed(1) + 'px';
+      item.style.height = (base * scale).toFixed(1) + 'px';
+      item.style.transform = 'translateY(' + (-3.5 * (scale - 1) / 0.6).toFixed(2) + 'px)';
+      item.style.zIndex = '3';
+      item.classList.add('magnifying');
+    });
+  }
+
+  function setupDockMagnify() {
+    var dock = $('dock');
+    if (!dock || dock._magnifyBound) return;
+    dock._magnifyBound = true;
+    dock.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      dockGesture.dragging = true;
+      dockGesture.moved = false;
+      dockGesture.startX = e.clientX;
+    });
+    dock.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') { magnifyAt(e.clientX); return; }
+      if (!dockGesture.dragging) return;
+      if (Math.abs(e.clientX - dockGesture.startX) > 5) dockGesture.moved = true;
+      if (dockGesture.moved) magnifyAt(e.clientX);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (name) {
+      dock.addEventListener(name, function () {
+        if (dockGesture.moved) dockGesture.suppressClickUntil = Date.now() + 350;
+        dockGesture.dragging = false;
+        setTimeout(function () { if (!dockGesture.dragging) resetMagnify(); }, 140);
       });
     });
-    dock.addEventListener('mouseleave', function () {
-      dock.querySelectorAll('.dock-item').forEach(function (item) { item.style.transform = ''; });
+    dock.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') resetMagnify();
     });
-  })();
+    window.addEventListener('resize', A.util.debounce(function () { fitDock(); resetMagnify(); }, 180));
+  }
 
   function dockAutoHide() {
     var wrap = $('dock-wrap');
