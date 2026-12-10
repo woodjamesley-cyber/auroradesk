@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https://aurora.local; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: data: blob:; frame-src https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AuroraDesk</title>
+<style>[hidden]{display:none !important}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%232f6bff'/%3E%3Cpath d='M32 14 45 50h-8l-3-10H30l-3 10h-8z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/desktop.css?v=3">
+<link rel="stylesheet" href="css/apps.css?v=3">
+</head>
+<body>
+<div id="desktop" class="desktop">
+
+  <div id="wallpaper" class="wallpaper" aria-hidden="true"></div>
+  <div id="brightness-layer" class="brightness-layer" aria-hidden="true"></div>
+
+  <header id="menubar" class="menubar" role="menubar">
+    <div class="menubar-left" id="menubar-left"></div>
+    <div class="menubar-right" id="menubar-right"></div>
+  </header>
+
+  <div id="desktop-icons" class="desktop-icons" role="list" aria-label="Desktop items"></div>
+
+  <main id="windows" class="windows-layer" aria-label="Open windows"></main>
+
+  <div id="drag-ghost" class="drag-ghost" hidden></div>
+
+  <div id="dock-wrap" class="dock-wrap">
+    <nav id="dock" class="dock" aria-label="Dock"></nav>
+  </div>
+
+  <div id="menus-layer" class="menus-layer"></div>
+  <div id="context-layer" class="context-layer"></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <div id="banners" class="banners" aria-live="polite"></div>
+
+  <aside id="notification-center" class="notification-center" aria-label="Notifications" hidden></aside>
+
+  <div id="control-center-layer" class="control-center-layer" hidden></div>
+
+  <div id="spotlight-layer" class="spotlight-layer" hidden>
+    <div class="spotlight" role="dialog" aria-label="Spotlight search">
+      <div class="spotlight-inputrow">
+        <span class="spotlight-mag" aria-hidden="true"></span>
+        <input id="spotlight-input" class="spotlight-input" type="text" autocomplete="off" spellcheck="false" placeholder="Aurora Search" aria-label="Search apps, files, notes, settings">
+        <button id="spotlight-close" class="spotlight-close" type="button" aria-label="Close search">Esc</button>
+      </div>
+      <div id="spotlight-results" class="spotlight-results" role="listbox"></div>
+      <div class="spotlight-foot" id="spotlight-foot">Type to search apps, files, notes, events and settings</div>
+    </div>
+  </div>
+
+  <div id="mission-layer" class="mission-layer" hidden>
+    <div class="mission-top"><div class="mission-spaces" id="mission-spaces"></div></div>
+    <div class="mission-body" id="mission-body"></div>
+    <div class="mission-foot">
+      <span class="mission-hint">Click a window to open it · Esc to exit</span>
+      <div class="mission-actions">
+        <button class="mbtn" id="mission-desktop" type="button">Show Desktop</button>
+        <button class="mbtn" id="mission-close" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock-layer" class="lock-layer" hidden>
+    <div class="lock-card">
+      <div class="lock-time" id="lock-time">00:00</div>
+      <div class="lock-date" id="lock-date"></div>
+      <div class="lock-user"><span class="lock-avatar">A</span><span>Aurora</span></div>
+      <button class="lock-btn" id="lock-unlock" type="button">Tap to unlock</button>
+      <div class="lock-hint">AuroraDesk demo session · no password is required</div>
+    </div>
+  </div>
+
+  <div id="dialog-layer" class="dialog-layer" hidden></div>
+  <div id="sheet-layer" class="sheet-layer" hidden></div>
+
+  <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+
+  <div id="boot-cover" class="boot-cover">
+    <div class="boot-mark">A</div>
+    <div class="boot-name">AuroraDesk</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/native.js"></script>
+<script src="js/fs.js"></script>
+<script src="js/calc-engine.js"></script>
+<script src="js/wm.js"></script>
+<script src="js/apps/settings.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/calculator.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/calendar.js"></script>
+<script src="js/apps/clock.js"></script>
+<script src="js/apps/appstore.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
