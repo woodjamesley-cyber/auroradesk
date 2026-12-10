@@ -36,7 +36,6 @@ jobs:
           git commit -m "feat: add the Android shell, bridge and native apps"
           git add app/src/main/assets
           git commit -m "feat: add the desktop environment and eleven built-in apps"
-          git rm -q .github/workflows/import-source.yml
-          git add README.md LICENSE docs tests package.json .github/workflows/android.yml
-          git commit -m "docs: add documentation, tests and the Android CI workflow"
+          git add README.md LICENSE docs tests package.json
+          git commit -m "docs: add documentation and the test suite"
           git push origin HEAD:main
