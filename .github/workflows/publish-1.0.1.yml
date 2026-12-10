@@ -1,0 +1,83 @@
+name: Publish AuroraDesk 1.0.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-1.0.1.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the source archive and the signed APK
+        run: |
+          SITE=https://auroradesk-source-import-y0wiqc-preview.freebuff.site
+          curl -fsSL "$SITE/auroradesk-source.zip" -o /tmp/auroradesk-source.zip
+          rm -rf /tmp/auroradesk-source
+          mkdir -p /tmp/auroradesk-source
+          unzip -q /tmp/auroradesk-source.zip -d /tmp/auroradesk-source
+          rsync -a /tmp/auroradesk-source/ ./
+          mkdir -p dist
+          curl -fsSL "$SITE/AuroraDesk-1.0.1-release-signed.apk" -o dist/AuroraDesk-1.0.1-release-signed.apk
+          echo "4a609c8df2980ead3e5536d99489557d6765f9222207496387e04341cc5c013a  dist/AuroraDesk-1.0.1-release-signed.apk" | sha256sum -c -
+
+      - name: Commit the new source
+        run: |
+          git config user.name "AuroraDesk"
+          git config user.email "auroradesk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "AuroraDesk 1.0.1: macOS-style desktop, Dock magnification, Spaces fix, copyright notice"
+            git push origin HEAD:main
+          fi
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > /tmp/release-notes.md <<'EOF'
+          # AuroraDesk 1.0.1
+
+          A macOS-style visual refresh, a real Dock magnification effect, a Spaces fix and a copyright notice.
+
+          ## Download
+
+          - **AuroraDesk-1.0.1-release-signed.apk** - signed with the AuroraDesk release key. Install this file.
+
+          Android 10 (API 29) or newer is required. Tapping the file installs an update over AuroraDesk 1.0.0 without deleting your data.
+
+          ## Changes
+
+          - New Sonoma-style ribbon wallpaper and a light Sequoia wallpaper.
+          - A menu bar, Dock and window chrome that follow the macOS look: 26 px translucent menu bar, larger Dock icons, thinner title bars, brighter accent blue.
+          - Dock icons now grow under the mouse pointer and push their neighbours. On a touch screen, drag a finger across the Dock. The label appears above the icon.
+          - Fixed the window desktop value. New windows stored a desktop index instead of its id, so moving or switching desktops could hide windows. Opening a single-window app on another desktop could throw an error.
+          - The Settings search field now sits in the title bar.
+          - Copyright notice: this project is proprietary. All rights reserved.
+
+          ## Install
+
+          1. Download the APK.
+          2. Allow installs from your browser or file manager when Android asks.
+          3. Open the file and tap Install.
+          4. Start AuroraDesk.
+
+          **Source:** https://github.com/woodjamesley-cyber/auroradesk
+          EOF
+          gh release create v1.0.1 \
+            --title "AuroraDesk 1.0.1" \
+            --notes-file /tmp/release-notes.md \
+            dist/AuroraDesk-1.0.1-release-signed.apk
