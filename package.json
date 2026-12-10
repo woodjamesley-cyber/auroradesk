@@ -1,0 +1,9 @@
+{
+  "name": "auroradesk-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unit tests for the AuroraDesk desktop logic",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}
