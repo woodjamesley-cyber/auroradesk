@@ -78,11 +78,6 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
-      - name: Fetch the production-signed release APK
-        if: github.event_name == 'release'
-        continue-on-error: true
-        run: curl -fsSL --retry 3 --retry-delay 2 -o AuroraDesk-1.0.0-release-signed.apk "https://auroradesk-source-import-y0wiqc-preview.freebuff.site/AuroraDesk-1.0.0-release.apk"
-
       - name: Attach the APKs to a GitHub release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
@@ -90,5 +85,4 @@ jobs:
           files: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/debug/*.apk
-            AuroraDesk-1.0.0-release-signed.apk
-          fail_on_unmatched_files: false
+          fail_on_unmatched_files: true
