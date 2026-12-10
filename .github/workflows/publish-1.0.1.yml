@@ -27,7 +27,7 @@ jobs:
           rm -rf /tmp/auroradesk-source
           mkdir -p /tmp/auroradesk-source
           unzip -q /tmp/auroradesk-source.zip -d /tmp/auroradesk-source
-          rsync -a /tmp/auroradesk-source/ ./
+          rsync -a --exclude '.github/workflows/android.yml' --exclude '.github/workflows/publish-1.0.1.yml' /tmp/auroradesk-source/ ./
           mkdir -p dist
           curl -fsSL "$SITE/AuroraDesk-1.0.1-release-signed.apk" -o dist/AuroraDesk-1.0.1-release-signed.apk
           echo "4a609c8df2980ead3e5536d99489557d6765f9222207496387e04341cc5c013a  dist/AuroraDesk-1.0.1-release-signed.apk" | sha256sum -c -
